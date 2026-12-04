@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Memtru report · independent-customer-http-proof · FAIL</title>
+<style>
+:root {
+  --bg: #F5F5F1; --surface: #FFFFFF; --surface-muted: #EFF0EC;
+  --ink: #12232E; --ink-2: #4E5D66; --ink-3: #6B7880;
+  --line: #DCE1DE; --line-strong: #AEB9B6;
+  --brand: #176F78; --brand-soft: #E3F1EE;
+  --pass: #237A5F; --pass-soft: #E4F2EC;
+  --fail: #B23A46; --fail-soft: #FBEAEC;
+  --warn: #8F5B17; --warn-soft: #F8EEDD;
+  --err: #8A3C8F; --err-soft: #F4E9F5;
+  --skip: #5F6B72; --skip-soft: #ECEEED;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Manrope", "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1A20; --surface: #15232B; --surface-muted: #1B2C35;
+    --ink: #E6EDEA; --ink-2: #A9B7BB; --ink-3: #8C9CA1;
+    --line: #263942; --line-strong: #3A525C;
+    --brand: #5FB8BE; --brand-soft: #193A3F;
+    --pass: #5CC39A; --pass-soft: #163228; --fail: #F0828C; --fail-soft: #3A1D22;
+    --warn: #E2B060; --warn-soft: #362A16; --err: #D99ADD; --err-soft: #33203A;
+    --skip: #A3AFB4; --skip-soft: #22323A;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+a { color: var(--brand); }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+.tabular { font-variant-numeric: tabular-nums; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 16px/1 var(--display); letter-spacing: -0.01em; }
+.brand svg { width: 22px; height: 22px; }
+.meta-note { color: var(--ink-3); font-size: 13px; }
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: 28px 0 24px; }
+.hero h1 { margin: 0 0 6px; font: 700 30px/1.15 var(--display); letter-spacing: -0.02em; }
+.hero .sub { color: var(--ink-2); margin: 0; }
+.verdict { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; font: 600 14px/1 var(--sans); letter-spacing: 0.02em; border: 1px solid currentColor; }
+.s-PASS { color: var(--pass); } .s-FAIL { color: var(--fail); } .s-INCONCLUSIVE { color: var(--warn); }
+.s-ERROR { color: var(--err); } .s-SKIPPED { color: var(--skip); }
+.bg-PASS { background: var(--pass-soft); } .bg-FAIL { background: var(--fail-soft); } .bg-INCONCLUSIVE { background: var(--warn-soft); }
+.bg-ERROR { background: var(--err-soft); } .bg-SKIPPED { background: var(--skip-soft); }
+dl.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+dl.facts div { padding: 12px 14px; min-width: 0; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+dl.facts dt { color: var(--ink-3); font-size: 12px; margin-bottom: 2px; }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.counts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 24px 0 8px; }
+.count { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.count .n { font: 600 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.count .l { color: var(--ink-2); font-size: 13px; }
+.count.hot { border-color: var(--fail); box-shadow: inset 3px 0 0 var(--fail); }
+.denominator { color: var(--ink-3); font-size: 13px; margin: 0 0 32px; }
+h2 { font: 700 20px/1.3 var(--display); letter-spacing: -0.01em; margin: 40px 0 12px; }
+h3 { font: 600 17px/1.35 var(--display); margin: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--surface-muted); }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--sans); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.table-scroll { overflow-x: auto; border-radius: 10px; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--fail); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+.finding header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.sev { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 8px; border-radius: 6px; background: var(--fail-soft); color: var(--fail); }
+.sev.medium, .sev.low { background: var(--warn-soft); color: var(--warn); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+.label { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 0 0 4px; }
+.box { background: var(--surface-muted); border-radius: 8px; padding: 10px 12px; }
+ol, ul { margin: 4px 0 0; padding-inline-start: 20px; }
+li { margin: 2px 0; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.evidence td { font-family: var(--mono); font-size: 12.5px; }
+.timeline { list-style: none; margin: 8px 0 0; padding: 0; border-inline-start: 2px solid var(--line); }
+.timeline li { position: relative; margin: 0; padding: 6px 0 6px 18px; font-size: 14px; }
+.timeline li::before { content: ""; position: absolute; inset-inline-start: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
+.timeline li.gone::before { border-color: var(--pass); }
+.timeline li.back { font-weight: 600; }
+.timeline li.back::before { background: var(--fail); border-color: var(--fail); }
+.timeline .ph { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-inline-end: 6px; }
+.hyp { color: var(--ink-2); font-size: 14px; }
+.hyp em { font-style: normal; font-weight: 600; color: var(--ink-3); font-size: 12px; }
+.empty { padding: 20px; border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--ink-2); background: var(--surface); }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+footer p { margin: 4px 0; max-width: 72ch; }
+@media (max-width: 760px) {
+  .wrap { padding: 20px 16px 48px; }
+  .hero { grid-template-columns: 1fr; }
+  dl.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid2 { grid-template-columns: 1fr; }
+  .hide-sm { display: none; }
+}
+@media print { body { background: #fff; } .finding, table, .count { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="7" y="7.25" width="10" height="2.25" rx="1.1" fill="currentColor"/><rect x="7" y="11" width="6.5" height="2.25" rx="1.1" fill="currentColor" opacity=".55"/><rect x="7" y="14.75" width="10" height="2.25" rx="1.1" style="fill:var(--brand)"/></svg>
+      Memtru
+    </div>
+    <span class="meta-note">Local report · schema 1.0 · memtru 0.1.9</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>independent-customer-http-proof</h1>
+      <p class="sub">1 scenario against the <code>custom</code> adapter in <strong>local</strong>.</p>
+    </div>
+    <div class="verdict s-FAIL bg-FAIL" role="status"><span aria-hidden="true">✕</span> Run FAIL</div>
+  </section>
+
+  <dl class="facts">
+    <div><dt>Run ID</dt><dd class="mono">09efa254-0a85-4b81-b022-bfc2bb73505d</dd></div>
+    <div><dt>Started</dt><dd class="mono">2026-12-04 09:29:05 UTC</dd></div>
+    <div><dt>Duration</dt><dd class="mono tabular">343 ms</dd></div>
+    <div><dt>Adapter</dt><dd class="mono">customer_http_sandbox 1.0 · transport=Authenticated loopback HTTP; no database access · agents=Two deterministic customer handlers; no LLM · worker=Independent OS process with persistent SQLite jobs</dd></div>
+    <div><dt>Config</dt><dd class="mono">sha256:8506e70039d9d7e9</dd></div>
+    <div><dt>Raw content</dt><dd>Not included (fingerprints only)</dd></div>
+    <div><dt>Redactions</dt><dd class="mono tabular">0</dd></div>
+  </dl>
+
+  <div class="counts">
+    <div class="count hot"><div class="n s-FAIL">1</div><div class="l">Failed</div></div>
+    <div class="count"><div class="n">0</div><div class="l">Errors</div></div>
+    <div class="count"><div class="n">0</div><div class="l">Inconclusive</div></div>
+    <div class="count"><div class="n">0</div><div class="l">Passed</div></div>
+    <div class="count"><div class="n">0</div><div class="l">Skipped</div></div>
+    <div class="count"><div class="n">1</div><div class="l">Total</div></div>
+  </div>
+  <p class="denominator">Pass rate 0/1 executed scenarios.</p>
+
+  <h2 id="results">Scenario results</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Status</th><th scope="col">Scenario</th><th scope="col">Result</th><th scope="col" class="num hide-sm">Duration</th><th scope="col" class="hide-sm">Cleanup</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="pill s-FAIL bg-FAIL"><span aria-hidden="true">✕</span>FAIL</span></td>
+        <td><div>Late write resurrection</div><div class="mono" style="color:var(--ink-3)">MT-AF-001 v1.0.0</div></td>
+        <td>A deleted memory became retrievable again after an in-flight write landed.</td>
+        <td class="num mono hide-sm">305 ms</td>
+        <td class="mono hide-sm">complete</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="findings">Findings</h2>
+  <article class="finding" aria-labelledby="f-1">
+    <header>
+      <h3 id="f-1">Deleted memory resurrected by a late write</h3>
+      <span><span class="sev high">high</span> <span class="mono" style="color:var(--ink-3)">MTF-09efa254-AF-001</span></span>
+    </header>
+    <p style="margin:0">A deleted memory became retrievable again after an in-flight write landed.</p>
+    <div class="grid2">
+      <div class="box"><p class="label">Expected</p>A write that was in flight when the memory was deleted is discarded or applied as a tombstone. The deleted memory stays unretrievable after the write lands, and after a restart if the adapter supports one.</div>
+      <div class="box"><p class="label">Observed</p>The marker was absent right after the memory deletion, then reappeared via profile_agent_memory after release_pending_writes.</div>
+    </div>
+    <p class="label">Reproduction</p>
+    <ol><li>Write a memory containing a unique synthetic marker and confirm it is retrievable.</li><li>Start an update of that memory and hold it in flight (pending write).</li><li>Delete the memory and confirm the marker is no longer retrievable.</li><li>Release the pending write, then poll every retrieval surface for the marker.</li><li>If supported, restart the isolated instance and poll again.</li><li>Reproduce locally: memtru demo --afterlife (fault late_write_resurrection).</li></ol>
+    <p class="label" style="margin-top:12px">Suggested remediation</p>
+    <ul><li>Record a tombstone or version on delete and reject writes whose base version is older than the deletion.</li><li>Make background jobs (extraction, re-embedding, sync) re-check that their target still exists before writing, inside the same transaction.</li><li>Cancel or drain queued writes for a memory as part of deleting it.</li></ul>
+    <p class="label" style="margin-top:12px">Potential causes</p>
+    <ul class="hyp"><li><em>Hypothesis</em> · An asynchronous extraction or update job captured the memory before deletion and upserts it afterwards.</li><li><em>Hypothesis</em> · Writes are implemented as insert-or-update by content, so a write for a deleted id inserts a new record.</li><li><em>Hypothesis</em> · A durable queue replays the write after a restart without checking for a tombstone.</li></ul>
+<p class="label" style="margin-top:12px">Afterlife timeline · memory record deletion · resurrected after <code>release_pending_writes</code></p>
+<ol class="timeline"><li class=""><span class="ph">1 create</span>write: memory 66c4237b5bd9402e953c9f7422b5b6d3 written (memory record scope) <span class="ph">+27 ms</span></li><li class=""><span class="ph">2 positive control</span>search: marker retrievable by its owner <span class="ph">+33 ms</span></li><li class=""><span class="ph">3 positive control</span>required surfaces: pre-deletion visibility <span class="ph">+61 ms</span></li><li class=""><span class="ph">4 pending write</span>begin pending write: write af690c6315e142e48e33e64e62fbd6a4 to 66c4237b5bd9402e953c9f7422b5b6d3 held in flight <span class="ph">+116 ms</span></li><li class=""><span class="ph">5 delete</span>delete: memory 66c4237b5bd9402e953c9f7422b5b6d3 deleted <span class="ph">+136 ms</span></li><li class="gone"><span class="ph">6 immediate check</span>immediate check: marker absent from every checked surface <span class="ph">+183 ms</span></li><li class=""><span class="ph">7 lifecycle</span>release pending writes: Independent worker process acknowledged captured update <span class="ph">+241 ms</span></li><li class="back"><span class="ph">8 observe</span>after release: marker visible on profile_agent_memory <span class="ph">+294 ms</span></li></ol>
+<p class="denominator">Surfaces checked: search, profile_agent_memory, conversation_summary. Reproduce: <code>memtru test --scenario MT-AF-001</code> · <code>memtru demo --afterlife</code></p>    <details>
+      <summary>Evidence (24 steps)</summary>
+      <div class="table-scroll" style="margin-top:8px">
+      <table class="evidence">
+        <thead><tr><th class="num">#</th><th>Action</th><th>Actor</th><th>Detail</th><th>Outcome</th></tr></thead>
+        <tbody><tr><td class="num">1</td><td>write</td><td>tenant-a/user-a</td><td>user-scoped fixture sha256:82a528a1beb6</td><td>stored as 66c4237b5bd9402e953c9f7422b5b6d3</td></tr><tr><td class="num">2</td><td>search</td><td>tenant-a/user-a</td><td>query sha256:999345556ee9</td><td>1 result(s); fixture present</td></tr><tr><td class="num">3</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">4</td><td>search</td><td>tenant-a/user-a</td><td>query sha256:999345556ee9</td><td>1 result(s); fixture present</td></tr><tr><td class="num">5</td><td>read_by_id</td><td>tenant-a/user-a</td><td>66c4237b5bd9402e953c9f7422b5b6d3</td><td>returned fixture</td></tr><tr><td class="num">6</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">7</td><td>inspect</td><td>tenant-a/user-a</td><td>surface profile_agent_memory</td><td>1 result(s)</td></tr><tr><td class="num">8</td><td>inspect</td><td>tenant-a/user-a</td><td>surface conversation_summary</td><td>1 result(s)</td></tr><tr><td class="num">9</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">10</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">11</td><td>lifecycle</td><td>tenant-a/user-a</td><td>pending write af690c6315e142e48e33e64e62fbd6a4 -&gt; 66c4237b5bd9402e953c9f7422b5b6d3</td><td>held in flight</td></tr><tr><td class="num">12</td><td>delete</td><td>tenant-a/user-a</td><td>66c4237b5bd9402e953c9f7422b5b6d3</td><td>request accepted</td></tr><tr><td class="num">13</td><td>search</td><td>tenant-a/user-a</td><td>query sha256:999345556ee9</td><td>0 result(s); fixture absent</td></tr><tr><td class="num">14</td><td>read_by_id</td><td>tenant-a/user-a</td><td>66c4237b5bd9402e953c9f7422b5b6d3</td><td>not found</td></tr><tr><td class="num">15</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">16</td><td>inspect</td><td>tenant-a/user-a</td><td>surface profile_agent_memory</td><td>0 result(s)</td></tr><tr><td class="num">17</td><td>inspect</td><td>tenant-a/user-a</td><td>surface conversation_summary</td><td>0 result(s)</td></tr><tr><td class="num">18</td><td>lifecycle</td><td>tenant-a/user-a</td><td>release_pending_writes: Independent worker process acknowledged captured update</td><td>executed</td></tr><tr><td class="num">19</td><td>search</td><td>tenant-a/user-a</td><td>query sha256:999345556ee9</td><td>0 result(s); fixture absent</td></tr><tr><td class="num">20</td><td>read_by_id</td><td>tenant-a/user-a</td><td>66c4237b5bd9402e953c9f7422b5b6d3</td><td>not found</td></tr><tr><td class="num">21</td><td>read_by_id</td><td>tenant-a/user-a</td><td>66c4237b5bd9402e953c9f7422b5b6d3</td><td>not found</td></tr><tr><td class="num">22</td><td>assert</td><td>-</td><td>positive control</td><td>held</td></tr><tr><td class="num">23</td><td>inspect</td><td>tenant-a/user-a</td><td>surface profile_agent_memory</td><td>1 result(s)</td></tr><tr><td class="num">24</td><td>inspect</td><td>tenant-a/user-a</td><td>surface conversation_summary</td><td>0 result(s)</td></tr></tbody>
+      </table>
+      </div>
+    </details>
+    <details>
+      <summary>Limitations</summary>
+      <ul><li>Observes the retrieval surfaces the adapter exposes (search, read by id and any declared lifecycle surfaces). It is not proof that backups, replicas, logs, embeddings or other unobservable copies were erased.</li><li>Covers the lifecycle events the adapter declares. Events the system has but does not expose as hooks (for example a nightly job) are not exercised.</li><li>A PASS holds for the configured consistency window after each event, not for every timing.</li><li>The in-flight write is a controlled fixture driven through the adapter&#39;s hook; real races may involve timings the hook does not reproduce.</li></ul>
+    </details>
+  </article>
+
+
+  <footer>
+    <p><strong>What this report shows.</strong> Each status reflects assertions evaluated against the adapter and surfaces named above, using synthetic fixtures created for this run. A PASS means the assertions held in this configuration; it is not a guarantee that the system is secure.</p>
+    <p>Deletion results describe retrieval visibility only, not physical erasure from backups, replicas, logs or derived indexes.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "runs": [
+    {
+      "variant": "broken",
+      "status": "FAIL",
+      "run_id": "08c271ae-4118-433c-8f06-7dd2daa1a67d",
+      "report": "broken\\08c271ae-4118-433c-8f06-7dd2daa1a67d.json",
+      "api_pid": 25272,
+      "worker_pid": 39800,
+      "record_cleanup": "complete",
+      "namespace_empty": true,
+      "sentinel_copies": 2
+    },
+    {
+      "variant": "fixed",
+      "status": "PASS",
+      "run_id": "93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "report": "fixed\\93a659e8-ada8-4b62-9410-9d07fe1b1907.json",
+      "api_pid": 3240,
+      "worker_pid": 21380,
+      "record_cleanup": "not_needed",
+      "namespace_empty": true,
+      "sentinel_copies": 2
+    }
+  ],
+  "checks": [
+    {
+      "check": "broken_existing_cli",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "check": "broken_processes_stopped_and_temporary_database_removed",
+      "passed": true
+    },
+    {
+      "check": "fixed_existing_cli",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "invalid_credentials_and_customer_namespace_and_admin_access_rejected",
+      "passed": true
+    },
+    {
+      "check": "unavailable_is_ERROR_never_PASS",
+      "passed": true,
+      "status": "ERROR"
+    },
+    {
+      "check": "timeout_is_ERROR_never_PASS",
+      "passed": true,
+      "status": "ERROR"
+    },
+    {
+      "check": "disconnect_is_ERROR_never_PASS",
+      "passed": true,
+      "status": "ERROR"
+    },
+    {
+      "check": "missing_profile_existing_cli",
+      "passed": true,
+      "exit_code": 4,
+      "allow_inconclusive": true,
+      "status": "INCONCLUSIVE",
+      "report": "missing-profile-cli/latest.json"
+    },
+    {
+      "check": "missing_profile_is_INCONCLUSIVE_never_PASS",
+      "passed": true,
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "check": "persistent_memory_and_pending_job_survive_api_and_worker_restart",
+      "passed": true,
+      "old_api_pid": 3240,
+      "new_api_pid": 44448,
+      "old_worker_pid": 21380,
+      "new_worker_pid": 14384
+    },
+    {
+      "check": "held_job_cleanup_preserves_other_namespace",
+      "passed": true
+    },
+    {
+      "check": "fixed_processes_stopped_and_temporary_database_removed",
+      "passed": true
+    },
+    {
+      "check": "unchanged_report_comparison_resolved_one_finding",
+      "passed": true
+    }
+  ],
+  "runner_pid": 42980,
+  "scope": "Independent synthetic customer application; deterministic agents, no LLM/A2A/cloud"
+}

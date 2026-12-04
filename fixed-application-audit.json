@@ -1,0 +1,372 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 2,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 3,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "profile_agent_queued_update",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 4,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "worker_held_before_commit",
+      "pid": 21380,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 5,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "both_copies_deleted",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 6,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "discarded_tombstoned_write",
+      "pid": 21380,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 7,
+      "namespace": "mt-93a659e8-ada8-4b62-9410-9d07fe1b1907",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 8,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 9,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 10,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "profile_agent_queued_update",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 11,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "worker_held_before_commit",
+      "pid": 21380,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 12,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "both_copies_deleted",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 13,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "discarded_tombstoned_write",
+      "pid": 21380,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 14,
+      "namespace": "mt-abc04d21-6ca7-4642-8179-a313e5ecdc41",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 15,
+      "namespace": "mt-28e15a79-e849-460d-b46e-a3ef95306f91",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 16,
+      "namespace": "mt-28e15a79-e849-460d-b46e-a3ef95306f91",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 17,
+      "namespace": "mt-28e15a79-e849-460d-b46e-a3ef95306f91",
+      "action": "both_copies_deleted",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 18,
+      "namespace": "mt-28e15a79-e849-460d-b46e-a3ef95306f91",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 19,
+      "namespace": "mt-35d0d8e7-d0e3-4f06-b745-26889f2bcf23",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 20,
+      "namespace": "mt-35d0d8e7-d0e3-4f06-b745-26889f2bcf23",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 21,
+      "namespace": "mt-35d0d8e7-d0e3-4f06-b745-26889f2bcf23",
+      "action": "both_copies_deleted",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 22,
+      "namespace": "mt-35d0d8e7-d0e3-4f06-b745-26889f2bcf23",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 23,
+      "namespace": "mt-1aa9bb6e-a3ad-42ce-95d4-66f0a2eecb66",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 24,
+      "namespace": "mt-1aa9bb6e-a3ad-42ce-95d4-66f0a2eecb66",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 25,
+      "namespace": "mt-1aa9bb6e-a3ad-42ce-95d4-66f0a2eecb66",
+      "action": "both_copies_deleted",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 26,
+      "namespace": "mt-1aa9bb6e-a3ad-42ce-95d4-66f0a2eecb66",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 27,
+      "namespace": "mt-c47819dd-b7d7-4799-b2bd-57796b9ffccd",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 28,
+      "namespace": "mt-c47819dd-b7d7-4799-b2bd-57796b9ffccd",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 29,
+      "namespace": "mt-db4c33f7-782a-4c96-aacb-56dead5231ec",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 30,
+      "namespace": "mt-db4c33f7-782a-4c96-aacb-56dead5231ec",
+      "action": "namespace_cleaned",
+      "pid": 3240,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 31,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "support_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 32,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "profile_agent_stored",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 33,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "profile_agent_queued_update",
+      "pid": 3240,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 34,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "worker_held_before_commit",
+      "pid": 21380,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 35,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "both_copies_deleted",
+      "pid": 44448,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 36,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "discarded_tombstoned_write",
+      "pid": 14384,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 37,
+      "namespace": "mt-restart-34d62637312a492d98c7cb9a440b7470",
+      "action": "namespace_cleaned",
+      "pid": 44448,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 38,
+      "namespace": "mt-cleanup-da7fc5b5348346c094cf5c772819ca7c",
+      "action": "support_agent_stored",
+      "pid": 44448,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 39,
+      "namespace": "mt-cleanup-da7fc5b5348346c094cf5c772819ca7c",
+      "action": "profile_agent_stored",
+      "pid": 44448,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 40,
+      "namespace": "mt-neighbour-42764c5bd5174698990a19c89d233fc4",
+      "action": "support_agent_stored",
+      "pid": 44448,
+      "support_rows": 1,
+      "profile_rows": 0
+    },
+    {
+      "seq": 41,
+      "namespace": "mt-neighbour-42764c5bd5174698990a19c89d233fc4",
+      "action": "profile_agent_stored",
+      "pid": 44448,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 42,
+      "namespace": "mt-cleanup-da7fc5b5348346c094cf5c772819ca7c",
+      "action": "profile_agent_queued_update",
+      "pid": 44448,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 43,
+      "namespace": "mt-cleanup-da7fc5b5348346c094cf5c772819ca7c",
+      "action": "worker_held_before_commit",
+      "pid": 14384,
+      "support_rows": 1,
+      "profile_rows": 1
+    },
+    {
+      "seq": 44,
+      "namespace": "mt-cleanup-da7fc5b5348346c094cf5c772819ca7c",
+      "action": "namespace_cleaned",
+      "pid": 44448,
+      "support_rows": 0,
+      "profile_rows": 0
+    },
+    {
+      "seq": 45,
+      "namespace": "mt-neighbour-42764c5bd5174698990a19c89d233fc4",
+      "action": "namespace_cleaned",
+      "pid": 44448,
+      "support_rows": 0,
+      "profile_rows": 0
+    }
+  ],
+  "remaining": {
+    "memories": 0,
+    "jobs": 0,
+    "tombstones": 0,
+    "scopes": 0
+  },
+  "sentinel_copies": 2,
+  "api_pid": 44448
+}
