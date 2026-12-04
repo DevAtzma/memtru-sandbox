@@ -1,0 +1,21 @@
+version: 1
+project:
+  name: independent-customer-http-proof
+adapter:
+  type: custom
+  entrypoint: http_adapter:make
+execution:
+  environment: local
+  max_concurrency: 1
+  timeout_seconds: 15
+  retries: 0
+  consistency:
+    attempts: 3
+    interval_ms: 20
+scenarios: [MT-AF-001]
+deletion_required_surfaces: [search, profile_agent_memory, conversation_summary]
+report:
+  formats: [json, html]
+  output_dir: .memtru/customer-http
+ci:
+  fail_on_inconclusive: true

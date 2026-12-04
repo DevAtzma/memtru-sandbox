@@ -1,0 +1,10 @@
+Copyright Memtru. All rights reserved.
+
+Permission is granted to download, run and modify these example files for evaluating
+Memtru and connecting Memtru to systems you are authorized to test. This permission
+applies only to the seven files in this example archive. It does not grant rights
+to distribute the Memtru service, dashboard or other private source code.
+
+The example is provided as-is, without warranties or security guarantees. Use only
+synthetic data in an isolated, authorized sandbox. The separately installed Memtru
+package remains subject to its own license.
