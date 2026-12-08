@@ -16,3 +16,7 @@ Open `reports/index.html` locally, or download it with its reports folder from C
 If you try it, use this repository's Issues tab for setup problems or feedback. Please share your platform and observed result. Leave credentials and customer data out.
 
 The sandbox files use the evaluation license in LICENSE.txt. The Memtru package has its own license.
+
+### Manual adapter checks
+
+`prove.py` registers and cleans up a synthetic test namespace automatically. When using the adapter directly with the sandbox, call `adapter.setup(namespace)` once before making requests, use that same fresh `mt-`-prefixed namespace in your test context, and call `adapter.teardown(namespace)` in a finally block. A 403 can mean that the test namespace is missing, invalid, or unregistered. Keep these direct checks on your local synthetic fixture.
