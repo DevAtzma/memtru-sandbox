@@ -13,7 +13,7 @@ python prove.py --repeat 1 --output-dir ./reports
 
 Open `reports/index.html` locally, or download it with its reports folder from Codespaces. The CLI should detect the broken replay (FAIL), confirm the fixed behavior (PASS), and flag a missing positive control (INCONCLUSIVE). The sandbox validates its own fixture. Applying the check to another system requires a scoped adapter and an authorized test environment.
 
-If you try it, use this repository's Issues tab for setup problems or feedback. Please share your platform and observed result. Leave credentials and customer data out.
+If you try it, share your result or first setup blocker in [the independent run request](https://github.com/DevAtzma/memtru-sandbox/issues/1). Please share your platform and observed result. Leave credentials and customer data out.
 
 The sandbox files use the evaluation license in LICENSE.txt. The Memtru package has its own license.
 
