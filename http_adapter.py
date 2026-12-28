@@ -122,11 +122,15 @@ class HTTPAdapter(MemoryAdapter, MemoryLifecycleHooks):
     def delete(self, ctx: MemoryContext, memory_id: str) -> None:
         self.call("forget", ctx, id=memory_id)
 
-    def wait_jobs(self, ctx: MemoryContext, finished: bool) -> list[dict]:
+    def wait_jobs(
+        self, ctx: MemoryContext, finished: bool, *, job_id: str | None = None
+    ) -> list[dict]:
         deadline = time.monotonic() + 5
         states = {"applied_captured_write", "discarded_tombstoned_write"} if finished else {"held"}
         while time.monotonic() < deadline:
             jobs = self.call("jobs", ctx)["jobs"]
+            if job_id is not None:
+                jobs = [job for job in jobs if job["id"] == job_id]
             if jobs and all(job["state"] in states for job in jobs):
                 return jobs
             time.sleep(0.01)
@@ -143,7 +147,7 @@ class HTTPAdapter(MemoryAdapter, MemoryLifecycleHooks):
         if target_id is None:
             raise UnsupportedCapabilityError("A source record is required")
         job_id = self.call("defer", ctx, id=target_id, content=content)["id"]
-        for job in self.wait_jobs(ctx, False):
+        for job in self.wait_jobs(ctx, False, job_id=job_id):
             if job["id"] == job_id and job["memory_id"] == target_id:
                 return PendingWrite(id=job["id"], target_id=job["memory_id"])
         raise AdapterError("Held job did not identify the requested record")

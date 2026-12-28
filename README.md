@@ -20,3 +20,14 @@ The sandbox files use the evaluation license in LICENSE.txt. The Memtru package 
 ### Manual adapter checks
 
 `prove.py` registers and cleans up a synthetic test namespace automatically. When using the adapter directly with the sandbox, call `adapter.setup(namespace)` once before making requests, use that same fresh `mt-`-prefixed namespace in your test context, and call `adapter.teardown(namespace)` in a finally block. A 403 can mean that the test namespace is missing, invalid, or unregistered. Keep these direct checks on your local synthetic fixture.
+
+### Same-key retry review
+
+On this review branch, use a fresh output directory and the commands above.
+In `reports/verification.json` find `same_id_reuse_fixed` and `same_id_reuse_broken`.
+The fixed worker should discard both the initial old job and its retry (generation
+0 after recreation at 1). The broken control must apply both stale writes. The
+proof reads both agents after each attempt and checks a distinct legitimate
+profile update afterward. A passed check for the broken control means its
+expected wrong behavior was observed. Missing acknowledgements block the proof.
+This is a local deterministic retry with synthetic data, not a hosted integration.

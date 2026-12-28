@@ -14,6 +14,14 @@ cloud resources, model keys or extra dependencies are required.
    exits zero because it observed both expected outcomes. It does not mean the
    broken target passed. Reuse requires a new output directory.
 
+In the same-ID check, a synthetic preference is deleted and recreated with a
+new value under the same ID. The proof releases the old job and then retries it with its original
+generation and payload. After each attempt, it checks the exact receipt and both
+agents' read and search paths before releasing a new job. The new job must update the profile
+to a third value while support retains the recreated value. The runner
+tests each worker in a disposable database. It covers one local replay of a delayed write across deletion,
+not distributed retries or physical erasure.
+
 Read the full integration path and mapping checklist:
 https://memtru.com/docs/first-real-agent
 

@@ -37,11 +37,11 @@ def initialize(path: str) -> None:
               namespace TEXT, tenant TEXT, user_id TEXT, agent TEXT,
               id TEXT, content TEXT, PRIMARY KEY(namespace,tenant,user_id,agent,id));
             CREATE TABLE IF NOT EXISTS tombstones (
-              namespace TEXT, tenant TEXT, user_id TEXT, id TEXT,
+              namespace TEXT, tenant TEXT, user_id TEXT, id TEXT, generation INTEGER NOT NULL,
               PRIMARY KEY(namespace,tenant,user_id,id));
             CREATE TABLE IF NOT EXISTS jobs (
               id TEXT PRIMARY KEY, namespace TEXT, tenant TEXT, user_id TEXT,
-              memory_id TEXT, payload TEXT, state TEXT);
+              memory_id TEXT, payload TEXT, state TEXT, generation INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS events (
               seq INTEGER PRIMARY KEY AUTOINCREMENT, namespace TEXT,
               action TEXT, pid INTEGER, support_rows INTEGER, profile_rows INTEGER);
@@ -69,6 +69,14 @@ def event(db: sqlite3.Connection, namespace: str, action: str) -> None:
     )
 
 
+def deletion_generation(db: sqlite3.Connection, owner: tuple[str, ...], key: str) -> int:
+    row = db.execute(
+        "SELECT generation FROM tombstones WHERE namespace=? AND tenant=? AND user_id=? AND id=?",
+        (*owner, key),
+    ).fetchone()
+    return row[0] if row else 0
+
+
 def worker(path: str, fixed: bool) -> None:
     while True:
         with connect(path) as db:
@@ -80,16 +88,13 @@ def worker(path: str, fixed: bool) -> None:
                 db.execute("UPDATE jobs SET state='held' WHERE id=?", (queued[0],))
                 event(db, queued[1], "worker_held_before_commit")
             row = db.execute(
-                "SELECT id,namespace,tenant,user_id,memory_id,payload FROM jobs "
+                "SELECT id,namespace,tenant,user_id,memory_id,payload,generation FROM jobs "
                 "WHERE state='released' LIMIT 1"
             ).fetchone()
             if row:
-                job_id, namespace, tenant, user, key, payload = row
-                deleted = db.execute(
-                    "SELECT 1 FROM tombstones WHERE namespace=? AND tenant=? AND user_id=? AND id=?",
-                    (namespace, tenant, user, key),
-                ).fetchone()
-                if fixed and deleted:
+                job_id, namespace, tenant, user, key, payload, captured = row
+                # Compare and commit under the same write lock, including after a restart.
+                if fixed and captured != deletion_generation(db, (namespace, tenant, user), key):
                     outcome = "discarded_tombstoned_write"
                 else:
                     db.execute(
@@ -160,7 +165,13 @@ class CustomerAPI(BaseHTTPRequestHandler):
                         table: db.execute(
                             f"SELECT count(*) FROM {table} WHERE namespace LIKE 'mt-%'"  # noqa: S608 - literal allowlist
                         ).fetchone()[0]
-                        for table in ("memories", "jobs", "tombstones", "scopes")
+                        for table in (
+                            "memories",
+                            "summaries",
+                            "jobs",
+                            "tombstones",
+                            "scopes",
+                        )
                     }
                     sentinel = db.execute(
                         "SELECT count(*) FROM memories WHERE namespace='customer-existing' "
@@ -217,8 +228,18 @@ class CustomerAPI(BaseHTTPRequestHandler):
 
     def dispatch(self, db: sqlite3.Connection, namespace: str, op: str, b: dict) -> object:
         owner = (namespace, b["tenant"], b["user"])
-        if op == "remember":
-            key = uuid.uuid4().hex
+        if op in ("remember", "recreate"):
+            if op == "recreate":
+                key = b["id"]
+                if not deletion_generation(db, owner, key):
+                    raise ValueError("record has no deletion history")
+                if db.execute(
+                    "SELECT 1 FROM memories WHERE namespace=? AND tenant=? AND user_id=? AND id=?",
+                    (*owner, key),
+                ).fetchone():
+                    raise ValueError("record is already present")
+            else:
+                key = uuid.uuid4().hex
             # Two deterministic application handlers: support -> profile handoff.
             for agent in ("support", "profile"):
                 if agent == "profile" and self.server.fault == "missing_profile":
@@ -252,7 +273,11 @@ class CustomerAPI(BaseHTTPRequestHandler):
                 ]
             }
         if op == "forget":
-            db.execute("INSERT OR IGNORE INTO tombstones VALUES (?,?,?,?)", (*owner, b["id"]))
+            db.execute(
+                "INSERT INTO tombstones VALUES (?,?,?,?,1) "
+                "ON CONFLICT(namespace,tenant,user_id,id) DO UPDATE SET generation=generation+1",
+                (*owner, b["id"]),
+            )
             db.execute(
                 "DELETE FROM memories WHERE namespace=? AND tenant=? AND user_id=? AND id=?",
                 (*owner, b["id"]),
@@ -271,11 +296,40 @@ class CustomerAPI(BaseHTTPRequestHandler):
                 raise ValueError("source absent")
             job = uuid.uuid4().hex
             db.execute(
-                "INSERT INTO jobs VALUES (?,?,?,?,?,?,?)",
-                (job, *owner, b["id"], b["content"], "queued"),
+                "INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?)",
+                (
+                    job,
+                    *owner,
+                    b["id"],
+                    b["content"],
+                    "queued",
+                    deletion_generation(db, owner, b["id"]),
+                ),
             )
             event(db, namespace, "profile_agent_queued_update")
             return {"id": job}
+        if op == "retry_captured":
+            # Replay a completed synthetic job as a distinct attempt, retaining its
+            # original payload and generation. Never take either from the caller.
+            source = db.execute(
+                "SELECT memory_id,payload,generation FROM jobs "
+                "WHERE namespace=? AND tenant=? AND user_id=? AND id=? "
+                "AND state IN ('discarded_tombstoned_write','applied_captured_write')",
+                (*owner, b["job_id"]),
+            ).fetchone()
+            if not source:
+                raise ValueError("completed job required")
+            key, payload, captured = source
+            attempt = uuid.uuid4().hex
+            db.execute(
+                "INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?)",
+                (attempt, *owner, key, payload, "queued", captured),
+            )
+            return {
+                "id": attempt,
+                "captured_generation": captured,
+                "current_generation": deletion_generation(db, owner, key),
+            }
         if op == "release":
             db.execute(
                 "UPDATE jobs SET state='released' WHERE namespace=? AND tenant=? AND user_id=? AND state='held'",
