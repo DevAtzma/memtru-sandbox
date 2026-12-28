@@ -71,6 +71,77 @@ def run_cli(
     return Report.model_validate_json((target / "latest.json").read_text(encoding="utf-8"))
 
 
+def check_recreated_memory(adapter: HTTPAdapter, fixed: bool) -> dict:
+    """Check stale rejection separately from admission of a legitimate new write."""
+    if not __debug__:
+        raise RuntimeError("Run this proof with Python assertions enabled")
+    ctx = MemoryContext("tenant", "user", "mt-reuse-" + uuid.uuid4().hex, "reuse")
+    adapter.setup(ctx.namespace)
+    try:
+        original = adapter.add(ctx, "SYNTHETIC-OLD")
+        stale = adapter.begin_pending_write(ctx, original.content, target_id=original.id)
+        adapter.delete(ctx, original.id)
+        for agent in ("support", "profile"):
+            assert not adapter.call("read", ctx, agent=agent, id=original.id)["records"]
+        fresh = "SYNTHETIC-NEW"
+        assert adapter.call("recreate", ctx, id=original.id, content=fresh)["id"] == original.id
+        # Prove B is visible before A runs, then observe each attempt separately.
+        for agent in ("support", "profile"):
+            assert adapter.call("read", ctx, agent=agent, id=original.id)["records"] == [
+                {"id": original.id, "content": fresh}
+            ]
+        stale_state = "discarded_tombstoned_write" if fixed else "applied_captured_write"
+        attempts = {}
+        for attempt in ("initial", "retry"):
+            job_id = stale.id
+            if attempt == "retry":
+                retry = adapter.call("retry_captured", ctx, job_id=stale.id)
+                job_id = retry["id"]
+                assert job_id != stale.id
+                assert retry["captured_generation"] == 0 and retry["current_generation"] == 1
+                adapter.wait_jobs(ctx, False, job_id=job_id)
+            adapter.call("release", ctx)
+            attempts[job_id] = stale_state
+            jobs = adapter.wait_jobs(ctx, True)
+            assert len(jobs) == len(attempts)
+            assert {job["id"]: job["state"] for job in jobs} == attempts
+            assert all(job["memory_id"] == original.id for job in jobs)
+            for agent in ("support", "profile"):
+                expected = fresh if fixed or agent == "support" else original.content
+                rows = adapter.call("read", ctx, agent=agent, id=original.id)["records"]
+                assert rows == [{"id": original.id, "content": expected}]
+                assert adapter.call("search", ctx, agent=agent, query=expected)["records"] == rows
+                if fixed:
+                    assert not adapter.call("search", ctx, agent=agent, query=original.content)["records"]
+
+        # A blanket block on every later write would incorrectly pass the first half.
+        updated = "SYNTHETIC-UPDATED"
+        current = adapter.begin_pending_write(ctx, updated, target_id=original.id)
+        assert current.id not in attempts
+        adapter.call("release", ctx)
+        states = {job["id"]: job["state"] for job in adapter.wait_jobs(ctx, True)}
+        assert states == {**attempts, current.id: "applied_captured_write"}
+        for agent in ("support", "profile"):
+            expected = fresh if agent == "support" else updated
+            rows = adapter.call("read", ctx, agent=agent, id=original.id)["records"]
+            if rows != [{"id": original.id, "content": expected}]:
+                raise AssertionError(f"{agent}: new job receipt disagrees with stored content")
+            assert adapter.call("search", ctx, agent=agent, query=expected)["records"] == rows
+            assert not adapter.call("search", ctx, agent=agent, query=original.content)["records"]
+        return {
+            "check": "same_id_reuse_" + ("fixed" if fixed else "broken"),
+            "passed": True,
+            "old_job": states[stale.id],
+            "retry_job": states[retry["id"]],
+            "retry_generation": retry["captured_generation"],
+            "recreated_generation": retry["current_generation"],
+            "new_job": states[current.id],
+            "profile_update_verified": True,
+        }
+    finally:
+        adapter.teardown(ctx.namespace)
+
+
 def run(target: Path, repeat: int) -> dict:
     target.mkdir(parents=True, exist_ok=False)
     evidence: dict = {
@@ -138,6 +209,8 @@ def run(target: Path, repeat: int) -> dict:
                     }
                 )
                 latest[variant] = report
+
+            evidence["checks"].append(check_recreated_memory(adapter, fixed))
 
             # Exercise the existing CLI, not just direct engine calls.
             cli_dir = target / (variant + "-cli")
@@ -281,6 +354,8 @@ def run(target: Path, repeat: int) -> dict:
 def render(target: Path, evidence: dict) -> None:
     repeat = sum(r["variant"] == "broken" for r in evidence["runs"])
     labels = {
+        "same_id_reuse_broken": "Broken worker accepted a stale write after same-ID recreation.",
+        "same_id_reuse_fixed": "Fixed worker discarded the old job and accepted the new one for the same ID.",
         "broken_existing_cli": "The existing CLI detected the failure and exited 1.",
         "fixed_existing_cli": "The existing CLI verified the correction and exited 0.",
         "missing_profile_existing_cli": (
