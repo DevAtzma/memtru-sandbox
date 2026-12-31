@@ -330,6 +330,15 @@ class CustomerAPI(BaseHTTPRequestHandler):
                 "captured_generation": captured,
                 "current_generation": deletion_generation(db, owner, key),
             }
+        if op == "release_one":
+            changed = db.execute(
+                "UPDATE jobs SET state='released' WHERE namespace=? AND tenant=? AND user_id=? "
+                "AND id=? AND state='held'",
+                (*owner, b["job_id"]),
+            ).rowcount
+            if changed != 1:
+                raise ValueError("expected a held job")
+            return {}
         if op == "release":
             db.execute(
                 "UPDATE jobs SET state='released' WHERE namespace=? AND tenant=? AND user_id=? AND state='held'",

@@ -36,3 +36,13 @@ To test your own application, implement the adapter contract against its actual
 write/search/delete and controlled delayed-write paths. Keep identity checks in
 your application's authorization layer, observe all agreed copies without creating
 new ones, and never advertise unsupported lifecycle capabilities.
+
+## Two deletions under one ID
+
+With the same environment, run `python -m unittest -v test_two_deletions`.
+This separate regression does not change the 15-check report. The first test
+holds two writes, checks both release orders after each receipt and confirms
+a fresh write still works. The second simulates stale profile search for A
+only between completions. It expects the check to stop before the next release
+even though the profile read by ID still returns C. Both tests should report
+OK. The injected result is a test control, not a production observation.
